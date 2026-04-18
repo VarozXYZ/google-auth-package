@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Auth Starter Test</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4efe8;
+        --panel: #fffaf3;
+        --text: #1f1f1f;
+        --muted: #6f675f;
+        --primary: #125b50;
+        --primary-strong: #0c463d;
+        --border: #d7cbbd;
+        --danger: #8b2e2e;
+        --danger-strong: #6b1e1e;
+        --shadow: 0 16px 40px rgba(35, 28, 20, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(circle at top left, rgba(18, 91, 80, 0.15), transparent 30%),
+          linear-gradient(180deg, #f7f3ed 0%, var(--bg) 100%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      main {
+        width: min(960px, calc(100% - 32px));
+        margin: 40px auto;
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero,
+      .panel {
+        background: rgba(255, 250, 243, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 60ch;
+        font-size: 1.05rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .panel h2 {
+        margin: 0 0 16px;
+        font-size: 1.2rem;
+      }
+
+      .actions {
+        display: grid;
+        gap: 12px;
+      }
+
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 120ms ease, background-color 120ms ease, opacity 120ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      .primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .primary:hover {
+        background: var(--primary-strong);
+      }
+
+      .secondary {
+        background: #ece2d5;
+        color: var(--text);
+      }
+
+      .danger {
+        background: var(--danger);
+        color: #fff;
+      }
+
+      .danger:hover {
+        background: var(--danger-strong);
+      }
+
+      .status {
+        margin: 0;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #efe6da;
+        color: var(--muted);
+        min-height: 48px;
+      }
+
+      pre {
+        margin: 0;
+        padding: 16px;
+        border-radius: 16px;
+        background: #1d1d1d;
+        color: #f6f1e9;
+        overflow: auto;
+        min-height: 280px;
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+      }
+
+      .hint {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      code {
+        font-family: Consolas, "Courier New", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <h1>Google Auth Starter Test Page</h1>
+        <p>
+          Esta pagina dispara el flujo con Google, refresca sesion, consulta <code>/auth/me</code>
+          y deja trazas visibles y en consola para revisar rapidamente los datos devueltos por el starter.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Actions</h2>
+          <div class="actions">
+            <button class="primary" id="login-button">Login with Google</button>
+            <button class="secondary" id="refresh-button">Refresh Session</button>
+            <button class="secondary" id="me-button">Fetch /auth/me</button>
+            <button class="danger" id="logout-button">Logout</button>
+          </div>
+          <p class="hint">
+            Tras volver del callback, la pagina intentara refrescar sesion automaticamente para obtener un access token.
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>Status</h2>
+          <p class="status" id="status">Idle</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Latest Payload</h2>
+        <pre id="output">No data yet.</pre>
+      </section>
+    </main>
+
+    <script src="/login-test.js"></script>
+  </body>
+  </html>
